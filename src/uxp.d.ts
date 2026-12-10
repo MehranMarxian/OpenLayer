@@ -26,6 +26,8 @@ type UxpModule = {
     };
     localFileSystem: {
       getTemporaryFolder: () => Promise<UxpFolder>;
+      // Persistent per-plugin folder; the fallback when the temporary one is gone.
+      getDataFolder?: () => Promise<UxpFolder>;
       createSessionToken: (file: unknown) => Promise<string>;
       // Resolves to null when the artist cancels the dialog. Optional so a UXP
       // build without it can be detected rather than assumed and crashed on.
