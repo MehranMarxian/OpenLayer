@@ -63,6 +63,7 @@ import { createRequiredModelSelectionKey } from "./workflowModelRequirements";
 import { applyFluxFillReferenceDefaults, isFluxFillPreset } from "./fluxFillDefaults";
 import { presetUsesEmbeddedMaskAlpha } from "./fluxFillMaskBridge";
 import { createOpenLayerError } from "../utils/errors";
+import { resolveBatchSize } from "./batchSize";
 import { getUpscaleOutputLimitProblem } from "./upscaleOutputLimit";
 import { normalizeSelectionPrompt } from "./selectionPrompt";
 import { buildCameraAnglePrompt } from "./cameraAngle";
@@ -130,6 +131,7 @@ export async function buildTxt2ImgWorkflow(options: BuildWorkflowOptions): Promi
   setPresetInput(workflow, preset, "seed", seed, true);
   setPresetInput(workflow, preset, "steps", options.steps, true);
   setPresetInput(workflow, preset, "cfg", options.cfg, true);
+  applyBatchSize(workflow, preset, options.batchSize);
 
   applyLoraSelection(workflow, preset, options.lora);
   applyTransparentOutput(workflow, transparent);
@@ -166,6 +168,7 @@ export async function buildImg2ImgWorkflow(
   setPresetInput(workflow, preset, "seed", seed, true);
   setPresetInput(workflow, preset, "steps", options.steps, true);
   setPresetInput(workflow, preset, "cfg", options.cfg, true);
+  applyBatchSize(workflow, preset, options.batchSize);
   // Required only when the preset actually offers a denoise control. Every
   // image-to-image preset had one until edit-flux2-klein, where denoise 1 IS
   // the technique and there is deliberately nowhere to put the panel's slider.
@@ -240,6 +243,7 @@ export async function buildSketchToImageWorkflow(
   setPresetInput(workflow, preset, "seed", seed, true);
   setPresetInput(workflow, preset, "steps", options.steps, true);
   setPresetInput(workflow, preset, "cfg", options.cfg, true);
+  applyBatchSize(workflow, preset, options.batchSize);
   setPresetInput(workflow, preset, "denoise", options.denoise, true);
   setPresetInput(workflow, preset, "controlStrength", options.controlStrength, true);
   // Only presets with a minimumGenerationSize carry these targets; for every
@@ -282,6 +286,7 @@ export async function buildStyleReferenceWorkflow(
   setPresetInput(workflow, preset, "seed", seed, true);
   setPresetInput(workflow, preset, "steps", options.steps, true);
   setPresetInput(workflow, preset, "cfg", options.cfg, true);
+  applyBatchSize(workflow, preset, options.batchSize);
   setPresetInput(workflow, preset, "controlStrength", options.controlStrength, true);
 
   validateWorkflowForPreset(workflow, preset);
@@ -317,6 +322,7 @@ export async function buildMultiReferenceWorkflow(
   setPresetInput(workflow, preset, "seed", seed, true);
   setPresetInput(workflow, preset, "steps", options.steps, true);
   setPresetInput(workflow, preset, "cfg", options.cfg, true);
+  applyBatchSize(workflow, preset, options.batchSize);
 
   // After the value injections, for the same ordering reason as the LoRA: this
   // rewires the sampler's conditioning inputs, and a later injection into them
@@ -732,6 +738,29 @@ async function cloneWorkflowTemplate(preset: WorkflowPresetDefinition): Promise<
 
 function cloneWorkflow(workflow: ComfyWorkflow): ComfyWorkflow {
   return JSON.parse(JSON.stringify(workflow)) as ComfyWorkflow;
+}
+
+/**
+ * Sets how many variations the run samples (batch variations, Stage 1).
+ *
+ * Omitted means the graph stays exactly as shipped, which is what every caller
+ * gets until the panel offers a choice. A batch of 1 on a preset that cannot
+ * batch is equally a no-op, so a control that always sends its value cannot
+ * break those presets. Anything above 1 must fit the preset's `maxBatchSize`;
+ * `resolveBatchSize` refuses the rest rather than running fewer images.
+ */
+function applyBatchSize(workflow: ComfyWorkflow, preset: WorkflowPresetDefinition, requested: number | undefined) {
+  if (requested === undefined) {
+    return;
+  }
+
+  const batchSize = resolveBatchSize(preset, requested);
+
+  if (batchSize === 1 && !preset.injections.batchSize) {
+    return;
+  }
+
+  setPresetInput(workflow, preset, "batchSize", batchSize, true);
 }
 
 function setPresetInput(
