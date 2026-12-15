@@ -88,7 +88,7 @@ Bridge session token (R2, second half) are wanted.
 
 | Id | Item | Why | Size | How it is verified |
 |---|---|---|---|---|
-| P1 | Batch variations, per the existing draft in [BATCH_GENERATION.md](BATCH_GENERATION.md): N results from one Generate, pick one to import. | Exploring today means clicking Generate repeatedly and losing each previous result. | M | Unit tests for batch injection on the 8 presets that already expose `batch_size`. Photoshop: 4 variations at a fixed seed arrive, and importing one places exactly that one. |
+| P1 | Batch variations, per [BATCH_GENERATION.md](BATCH_GENERATION.md) (decisions D1–D4 approved 2026-12-16): N results from one Generate, pick one to import. | Exploring today means clicking Generate repeatedly and losing each previous result. | M | Unit tests for batch injection on the 15 presets that already expose `batch_size`. Photoshop: 4 variations at a fixed seed arrive, and importing one places exactly that one. |
 | P2 | Cache the `object_info` model lists per session (refreshed by Check ComfyUI and after a download) instead of re-querying before every Generate. | Every run starts with extra round trips before the prompt is even queued. | S | Timing log before and after on the same preset; a test that the cache refreshes after Check ComfyUI. |
 | P3 | Load workflow JSON lazily and stop copying the GUI source workflows into `dist/`. | One 698 KB bundle is parsed at every panel open [17]. | S | Build output sizes in the PR; panel open time in Photoshop before and after. |
 
