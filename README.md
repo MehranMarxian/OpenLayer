@@ -24,6 +24,8 @@
   ·
   <a href="docs/getting-started.md">Getting started</a>
   ·
+  <a href="https://mehran-ahmadi.com/OpenLayer/tutorial/OpenLayer-Tutorial.pdf"><b>Illustrated tutorial (PDF)</b></a>
+  ·
   <a href="https://github.com/MehranMarxian/OpenLayer/discussions">Discussions</a>
 </p>
 
@@ -371,6 +373,12 @@ Text to Image and Image to Image open on Klein. [What it runs and why](#start-he
 
 Open a document, open the panel, open a tool, type a prompt, press **Generate**. Full first-run
 walkthroughs for each tool are in [**Getting started**](docs/getting-started.md).
+
+New to all of it? **Layer by Layer**, the illustrated tutorial, takes you from install to your first
+layer and then through every tool, with a mission, a step-by-step walkthrough and a self-check for
+each: [download the PDF](https://mehran-ahmadi.com/OpenLayer/tutorial/OpenLayer-Tutorial.pdf)
+(65 pages, fillable) or [open the interactive version](https://mehran-ahmadi.com/OpenLayer/tutorial/)
+(ticks and answers save in your browser).
 
 <details>
 <summary>Building from source instead</summary>
@@ -852,6 +860,7 @@ Filesystem access is for temporary files; network access is to reach ComfyUI on 
 ## Documentation
 
 [Getting started](docs/getting-started.md) ·
+[Illustrated tutorial (PDF)](https://mehran-ahmadi.com/OpenLayer/tutorial/OpenLayer-Tutorial.pdf) ·
 [Model & VRAM guide](docs/model-guide.md) ·
 [What works, what does not](docs/known-limitations.md) ·
 [Custom workflows](docs/custom-workflows.md) ·
