@@ -1580,6 +1580,7 @@ const STYLE_REFERENCE_SD15_NODES = {
 } as const;
 
 const TXT2IMG_BASIC_INJECTIONS = {
+  batchSize: target(TXT2IMG_BASIC_NODES.latentImage, "batch_size"),
   checkpoint: target(TXT2IMG_BASIC_NODES.checkpointLoader, "ckpt_name"),
   positivePrompt: target(TXT2IMG_BASIC_NODES.positivePrompt, "text"),
   negativePrompt: target(TXT2IMG_BASIC_NODES.negativePrompt, "text"),
@@ -1591,6 +1592,7 @@ const TXT2IMG_BASIC_INJECTIONS = {
 } as const;
 
 const FLUX1_DEV_FP8_TXT2IMG_INJECTIONS = {
+  batchSize: target(FLUX1_DEV_FP8_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(FLUX1_DEV_FP8_TXT2IMG_NODES.checkpointLoader, "ckpt_name"),
   positivePrompt: target(FLUX1_DEV_FP8_TXT2IMG_NODES.positivePrompt, "text"),
   negativePrompt: target(FLUX1_DEV_FP8_TXT2IMG_NODES.negativePrompt, "text"),
@@ -1613,6 +1615,7 @@ const IMG2IMG_BASIC_INJECTIONS = {
 } as const;
 
 const SKETCH2IMG_LINECN_BASIC_INJECTIONS = {
+  batchSize: target(SKETCH2IMG_LINECN_BASIC_NODES.latentImage, "batch_size"),
   checkpoint: target(SKETCH2IMG_LINECN_BASIC_NODES.checkpointLoader, "ckpt_name"),
   sourceImage: target(SKETCH2IMG_LINECN_BASIC_NODES.loadImage, "image"),
   positivePrompt: target(SKETCH2IMG_LINECN_BASIC_NODES.positivePrompt, "text"),
@@ -1627,6 +1630,7 @@ const SKETCH2IMG_LINECN_BASIC_INJECTIONS = {
 } as const;
 
 const SKETCH2IMG_SCRIBBLE_BASIC_INJECTIONS = {
+  batchSize: target(SKETCH2IMG_SCRIBBLE_BASIC_NODES.latentImage, "batch_size"),
   checkpoint: target(SKETCH2IMG_SCRIBBLE_BASIC_NODES.checkpointLoader, "ckpt_name"),
   sourceImage: target(SKETCH2IMG_SCRIBBLE_BASIC_NODES.loadImage, "image"),
   positivePrompt: target(SKETCH2IMG_SCRIBBLE_BASIC_NODES.positivePrompt, "text"),
@@ -1641,6 +1645,7 @@ const SKETCH2IMG_SCRIBBLE_BASIC_INJECTIONS = {
 } as const;
 
 const SKETCH2IMG_DEPTH_BASIC_INJECTIONS = {
+  batchSize: target(SKETCH2IMG_DEPTH_BASIC_NODES.latentImage, "batch_size"),
   checkpoint: target(SKETCH2IMG_DEPTH_BASIC_NODES.checkpointLoader, "ckpt_name"),
   sourceImage: target(SKETCH2IMG_DEPTH_BASIC_NODES.loadImage, "image"),
   positivePrompt: target(SKETCH2IMG_DEPTH_BASIC_NODES.positivePrompt, "text"),
@@ -1754,6 +1759,7 @@ const OUTPAINT_FLUX_FILL_BASIC_INJECTIONS = {
 } as const;
 
 const FLUX2_DEV_GGUF_TXT2IMG_INJECTIONS = {
+  batchSize: target(FLUX2_DEV_GGUF_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(FLUX2_DEV_GGUF_TXT2IMG_NODES.diffusionModelLoader, "unet_name"),
   positivePrompt: target(FLUX2_DEV_GGUF_TXT2IMG_NODES.positivePrompt, "text"),
   // Width and height go to TWO nodes. The latent node allocates the tensor and
@@ -1777,6 +1783,7 @@ const FLUX2_DEV_GGUF_TXT2IMG_INJECTIONS = {
 } as const;
 
 const FLUX2_KLEIN_TXT2IMG_INJECTIONS = {
+  batchSize: target(FLUX2_KLEIN_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(FLUX2_KLEIN_TXT2IMG_NODES.diffusionModelLoader, "unet_name"),
   positivePrompt: target(FLUX2_KLEIN_TXT2IMG_NODES.positivePrompt, "text"),
   negativePrompt: target(FLUX2_KLEIN_TXT2IMG_NODES.negativePrompt, "text"),
@@ -1799,6 +1806,7 @@ const FLUX2_KLEIN_IMG2IMG_INJECTIONS = {
 } as const;
 
 const FLUX2_KLEIN_MULTI_REFERENCE_INJECTIONS = {
+  batchSize: target(FLUX2_KLEIN_MULTI_REFERENCE_NODES.latentImage, "batch_size"),
   checkpoint: target(FLUX2_KLEIN_MULTI_REFERENCE_NODES.diffusionModelLoader, "unet_name"),
   // Reference 1 only. References 2..n do not exist in the shipped graph -- the
   // builder clones this node for each of them, so they are wired rather than
@@ -1830,6 +1838,7 @@ const UNFLATTEN_QWEN_LAYERED_INJECTIONS = {
 } as const;
 
 const FLUX2_KLEIN_EDIT_INJECTIONS = {
+  batchSize: target(FLUX2_KLEIN_EDIT_NODES.latentImage, "batch_size"),
   checkpoint: target(FLUX2_KLEIN_EDIT_NODES.diffusionModelLoader, "unet_name"),
   sourceImage: target(FLUX2_KLEIN_EDIT_NODES.loadImage, "image"),
   positivePrompt: target(FLUX2_KLEIN_EDIT_NODES.positivePrompt, "text"),
@@ -1843,6 +1852,7 @@ const FLUX2_KLEIN_EDIT_INJECTIONS = {
 } as const;
 
 const Z_IMAGE_TURBO_TXT2IMG_INJECTIONS = {
+  batchSize: target(Z_IMAGE_TURBO_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(Z_IMAGE_TURBO_TXT2IMG_NODES.diffusionModelLoader, "unet_name"),
   positivePrompt: target(Z_IMAGE_TURBO_TXT2IMG_NODES.positivePrompt, "text"),
   negativePrompt: target(Z_IMAGE_TURBO_TXT2IMG_NODES.negativePrompt, "text"),
@@ -1865,6 +1875,7 @@ const Z_IMAGE_TURBO_IMG2IMG_INJECTIONS = {
 } as const;
 
 const SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_INJECTIONS = {
+  batchSize: target(SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_NODES.latentImage, "batch_size"),
   checkpoint: target(SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_NODES.diffusionModelLoader, "unet_name"),
   sourceImage: target(SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_NODES.loadImage, "image"),
   positivePrompt: target(SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_NODES.positivePrompt, "text"),
@@ -1884,6 +1895,7 @@ const SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_INJECTIONS = {
 } as const;
 
 const KREA2_TURBO_TXT2IMG_INJECTIONS = {
+  batchSize: target(KREA2_TURBO_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(KREA2_TURBO_TXT2IMG_NODES.diffusionModelLoader, "unet_name"),
   positivePrompt: target(KREA2_TURBO_TXT2IMG_NODES.positivePrompt, "text"),
   negativePrompt: target(KREA2_TURBO_TXT2IMG_NODES.negativePrompt, "text"),
@@ -1906,6 +1918,7 @@ const KREA2_TURBO_IMG2IMG_INJECTIONS = {
 } as const;
 
 const QWEN_IMAGE_21_TXT2IMG_INJECTIONS = {
+  batchSize: target(QWEN_IMAGE_21_TXT2IMG_NODES.latentImage, "batch_size"),
   checkpoint: target(QWEN_IMAGE_21_TXT2IMG_NODES.diffusionModelLoader, "unet_name"),
   positivePrompt: target(QWEN_IMAGE_21_TXT2IMG_NODES.textEncode, "prompt"),
   negativePrompt: target(QWEN_IMAGE_21_TXT2IMG_NODES.textEncode, "negative_prompt"),
@@ -1992,6 +2005,7 @@ const UPSCALE_SEEDVR2_INJECTIONS = {
 } as const;
 
 const STYLE_REFERENCE_SD15_INJECTIONS = {
+  batchSize: target(STYLE_REFERENCE_SD15_NODES.latentImage, "batch_size"),
   checkpoint: target(STYLE_REFERENCE_SD15_NODES.checkpointLoader, "ckpt_name"),
   sourceImage: target(STYLE_REFERENCE_SD15_NODES.loadImage, "image"),
   positivePrompt: target(STYLE_REFERENCE_SD15_NODES.positivePrompt, "text"),
@@ -2940,6 +2954,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelSource: CHECKPOINT_MODEL_SOURCE,
     capability: TXT2IMG_BASIC_CAPABILITY,
     injections: TXT2IMG_BASIC_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: TXT2IMG_BASIC_LORA_INSERTION,
     compatibilityNote: "txt2img-basic uses the standard CheckpointLoaderSimple SD/SDXL workflow.",
     requiredNodes: [
@@ -2991,6 +3006,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     capability: FLUX1_DEV_FP8_TXT2IMG_CAPABILITY,
     requiredModels: [FLUX1_DEV_FP8_CHECKPOINT],
     injections: FLUX1_DEV_FP8_TXT2IMG_INJECTIONS,
+    maxBatchSize: 2,
     loraInsertion: FLUX1_DEV_FP8_TXT2IMG_LORA_INSERTION,
     compatibilityNote:
       "txt2img-flux1-dev-fp8 follows the attached CheckpointLoaderSimple Flux workflow. KSampler CFG stays 1; OpenLayer maps the UI CFG control to FluxGuidance.",
@@ -3619,6 +3635,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelSource: CHECKPOINT_MODEL_SOURCE,
     capability: SKETCH2IMG_LINECN_BASIC_CAPABILITY,
     injections: SKETCH2IMG_LINECN_BASIC_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: createSketchLoraInsertion(SKETCH2IMG_LINECN_BASIC_NODES),
     compatibilityNote:
       "sketch2img-linecn-basic generates from an empty latent at the sketch size while the SD 1.5 LineArt ControlNet guides structure, so colors render fully instead of inheriting the white sketch paper. Keep denoise at 1 for a full render, or lower it only when blending with a colored source. It uses the AnyLine detector rather than the standard Lineart preprocessor, which returns a blank control image -- and so silently degrades to plain text-to-image -- for light-on-dark art or solid filled shapes.",
@@ -3705,6 +3722,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelSource: CHECKPOINT_MODEL_SOURCE,
     capability: SKETCH2IMG_SCRIBBLE_BASIC_CAPABILITY,
     injections: SKETCH2IMG_SCRIBBLE_BASIC_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: createSketchLoraInsertion(SKETCH2IMG_SCRIBBLE_BASIC_NODES),
     compatibilityNote:
       "sketch2img-scribble-basic suits loose, gestural strokes: it keeps the sketch's broad shapes and lets the model invent the detail, where the LineArt preset holds the drawn line. Pick Scribble for a rough thumbnail, LineArt for clean inked art. It uses the PiDiNet edge detector rather than the plain Scribble preprocessor, which returns a blank control image -- and so silently degrades to plain text-to-image -- for light-on-dark art or solid filled shapes.",
@@ -3791,6 +3809,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelSource: CHECKPOINT_MODEL_SOURCE,
     capability: SKETCH2IMG_DEPTH_BASIC_CAPABILITY,
     injections: SKETCH2IMG_DEPTH_BASIC_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: createSketchLoraInsertion(SKETCH2IMG_DEPTH_BASIC_NODES),
     compatibilityNote:
       "sketch2img-depth-basic conditions on estimated scene depth, so it holds perspective and the relative distance of forms while leaving surface detail free -- the preset to reach for when a generated element has to sit inside an existing composite at the right camera angle. LineArt and Scribble hold the drawn stroke instead, and neither carries depth. It works from any shaded image, not only a line drawing, and a flat drawing with no tonal variation gives the estimator little to read. DepthAnythingV2Preprocessor downloads its own estimator weights on first run, the same way the LineArt and Scribble preprocessors do, so the first generation after install is slower than later ones.",
@@ -3889,6 +3908,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...Z_IMAGE_TURBO_STACK, Z_IMAGE_FUN_CONTROLNET_UNION_LITE_MODEL],
     requiredModels: [...Z_IMAGE_TURBO_STACK, Z_IMAGE_FUN_CONTROLNET_UNION_LITE_MODEL],
     injections: SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_INJECTIONS,
+    maxBatchSize: 4,
     compatibilityNote:
       "sketch2img-zimage-fun-controlnet reads the sketch through ZImageFunControlnet, which patches the Z_image_Turbo model directly rather than steering conditioning the way ControlNetApplyAdvanced does. Apply it before ModelSamplingAuraFlow, the same ordering the optional LoRA insertion would use, since ModelSamplingAuraFlow must be the last wrapper before the sampler. The sketch goes through AnyLineArtPreprocessor_aux first, the same detector sketch2img-linecn-basic uses, because these weights want a real control map -- light lines on a genuinely black field -- and not a photograph of a drawing. Simply inverting the captured layer is not good enough and was the first thing tried: it only produces a black field when the paper is near-white, so a pencil drawing on toned paper inverts to a mid-grey field covering the whole canvas, the ControlNet reads that field as content, and the model reproduces the inverted sketch as glowing lines on a dark ground at every strength that controls anything at all. Plain Canny fails the opposite way, finding almost no edges in faint pencil at its default thresholds and double-tracing thick brush strokes into ribbons. The preprocessor normalises both cases, which is why it earns the dependency on comfyui_controlnet_aux that the rest of this graph would not otherwise need. The lite-2602-8steps weights were picked over the full 2.1 union on a synthetic benchmark: at strength 1.0, a cat outline plus a prompt for an unrelated subject returned a bronze cat in the drawn pose from the lite weights against an unrelated abstract sculpture from the full weights, and lite is distilled for this preset's 8-step, cfg 1 operating point where the undistilled full weights want more of both, and 2.0 GB against 6.7 GB. That benchmark did not settle it, and the follow-up measurements show why neither preset replaces the other: on a dense pencil portrait the full weights render more photographically than these do, while on a sparse bold outline these hold the drawing where the full weights flatten it into a filled sticker at every strength tried. Reach for this preset on bold sparse line art and for sketch2img-zimage-fun-controlnet-full on shaded or densely drawn work. Finally, this preset renders at a floor of 1024 on the long edge and scales the finished image back down to the captured canvas, because Z_image_Turbo is a 1024-native model and does not degrade gracefully below that: on a 447px document the same seed gives the ControlNet's own line map over a maze-like texture at 448, bare glowing lines on black at 768, and a clean portrait at 1024. Generating small and scaling up afterwards would not fix it, since the artefact is in what the model samples, not in the pixels it is resized to.",
     requiredNodes: [
@@ -4000,6 +4020,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     // -- so this preset reuses that preset's node-id map and injection targets
     // rather than restating an identical mapping under a new name.
     injections: SKETCH2IMG_ZIMAGE_FUN_CONTROLNET_INJECTIONS,
+    maxBatchSize: 4,
     compatibilityNote:
       "sketch2img-zimage-fun-controlnet-full is sketch2img-zimage-fun-controlnet's sibling, same graph, same AnyLineArtPreprocessor_aux control map, same 1024 generation floor, differing only in which Z-Image Fun ControlNet Union weights ModelPatchLoader loads and in control strength. The two are genuinely complementary rather than one being better, and the measurements say where each belongs. On a dense pencil portrait the full weights render far more photographically than lite, but only below about 0.75 strength: at a fixed seed, 1.0 traced the drawn graphite across the finished face, 0.75 left faint line bleed along the neck, 0.6 was clean while still holding the pose, and 0.45 and below stopped following the drawing at all. That is why this preset defaults to 0.6 where lite defaults to 1.0 -- these weights patch 15 layer blocks against lite's 3, so an identical number is roughly five times the control, and shipping lite's 1.0 here 'for parity' was an unmeasured guess that produced exactly the traced-pencil artefact described above. On a sparse, bold outline drawing the ranking inverts and no strength rescues it: 0.6, 0.85 and 1.0 all flattened a thick brush outline of a cat into a filled white sticker over an unrelated photograph, where the lite weights at 1.0 render the same sketch as a plausible cat. Reach for this preset on shaded or densely drawn work and for the lite preset on bold sparse line art. Alibaba-PAI's model card also says these undistilled weights want more steps and cfg than the 8-step, cfg 1 point lite was distilled for, so raising both in Advanced settings is the first thing to try if a result looks under-rendered.",
     requiredNodes: [
@@ -4674,6 +4695,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...FLUX2_KLEIN_4B_STACK],
     requiredModels: [...FLUX2_KLEIN_4B_STACK],
     injections: FLUX2_KLEIN_TXT2IMG_INJECTIONS,
+    maxBatchSize: 4,
     requiredNodes: [
       {
         id: FLUX2_KLEIN_TXT2IMG_NODES.diffusionModelLoader,
@@ -4822,6 +4844,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...FLUX2_KLEIN_4B_STACK],
     requiredModels: [...FLUX2_KLEIN_4B_STACK],
     injections: FLUX2_KLEIN_MULTI_REFERENCE_INJECTIONS,
+    maxBatchSize: 4,
     referenceChain: {
       kind: "reference-latent",
       loadImage: FLUX2_KLEIN_MULTI_REFERENCE_NODES.loadImage,
@@ -5026,6 +5049,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...FLUX2_KLEIN_4B_STACK],
     requiredModels: [...FLUX2_KLEIN_4B_STACK],
     injections: FLUX2_KLEIN_EDIT_INJECTIONS,
+    maxBatchSize: 4,
     requiredNodes: [
       {
         id: FLUX2_KLEIN_EDIT_NODES.diffusionModelLoader,
@@ -5141,6 +5165,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...Z_IMAGE_TURBO_STACK],
     requiredModels: [...Z_IMAGE_TURBO_STACK],
     injections: Z_IMAGE_TURBO_TXT2IMG_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: Z_IMAGE_TURBO_TXT2IMG_LORA_INSERTION,
     requiredNodes: [
       {
@@ -5291,6 +5316,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...KREA2_TURBO_STACK],
     requiredModels: [...KREA2_TURBO_STACK],
     injections: KREA2_TURBO_TXT2IMG_INJECTIONS,
+    maxBatchSize: 4,
     loraInsertion: KREA2_TURBO_TXT2IMG_LORA_INSERTION,
     requiredNodes: [
       {
@@ -5359,6 +5385,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...FLUX2_DEV_GGUF_STACK],
     requiredModels: [...FLUX2_DEV_GGUF_STACK],
     injections: FLUX2_DEV_GGUF_TXT2IMG_INJECTIONS,
+    maxBatchSize: 2,
     loraInsertion: FLUX2_DEV_GGUF_TXT2IMG_LORA_INSERTION,
     requiredNodes: [
       {
@@ -5451,6 +5478,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelStack: [...QWEN_IMAGE_21_STACK],
     requiredModels: [...QWEN_IMAGE_21_STACK],
     injections: QWEN_IMAGE_21_TXT2IMG_INJECTIONS,
+    maxBatchSize: 2,
     // The wrapper is the Comfy template's own documented phrasing. Measured with
     // it: a studio teapot came back 69% fully clear with a clean handle hole and
     // a soft contact shadow, straight from the model with no matting step.
@@ -5715,6 +5743,7 @@ export const WORKFLOW_PRESETS: WorkflowPresetDefinition[] = [
     modelSource: CHECKPOINT_MODEL_SOURCE,
     capability: STYLE_REFERENCE_SD15_CAPABILITY,
     injections: STYLE_REFERENCE_SD15_INJECTIONS,
+    maxBatchSize: 4,
     requiredModels: [...STYLE_REFERENCE_SD15_REQUIRED_MODELS],
     compatibilityNote:
       "style-reference-sd15 uses IPAdapter Plus's \"style transfer\" weight mode on an SD 1.5 checkpoint. Verified against a live ComfyUI: a vaporwave-sunset reference produced its magenta/cyan/orange palette on an unrelated cat-and-chair prompt without copying the reference's content.",

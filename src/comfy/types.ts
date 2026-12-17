@@ -219,6 +219,8 @@ export type BuildWorkflowOptions = {
    * elsewhere rather than quietly returning an opaque picture.
    */
   transparentBackground?: boolean;
+  /** Variations to sample in one run. Omitted leaves the graph as shipped. */
+  batchSize?: number;
 };
 
 export type BuildImageToImageWorkflowOptions = {
@@ -251,6 +253,12 @@ export type BuildImageToImageWorkflowOptions = {
    * `encoder-image-slots` referenceChain accept them.
    */
   referenceImageNames?: readonly string[];
+  /**
+   * Variations to sample in one run. Omitted leaves the graph as shipped. Only
+   * presets with an empty latent accept more than 1 (edit-flux2-klein here;
+   * true img2img encodes the source and has nothing to batch).
+   */
+  batchSize?: number;
 };
 
 export type BuildSketchToImageWorkflowOptions = BuildImageToImageWorkflowOptions & {
@@ -267,7 +275,9 @@ export type BuildSketchToImageWorkflowOptions = BuildImageToImageWorkflowOptions
   outputHeight?: number;
 };
 
-export type BuildInpaintWorkflowOptions = BuildImageToImageWorkflowOptions & {
+// Inpaint and outpaint return a patch tied to one region, so they do not take
+// the img2img batch size even though they share the rest of its options.
+export type BuildInpaintWorkflowOptions = Omit<BuildImageToImageWorkflowOptions, "batchSize"> & {
   maskImageName: string;
   width?: number;
   height?: number;
@@ -291,6 +301,8 @@ export type BuildStyleReferenceWorkflowOptions = {
   seed: number;
   controlStrength: number;
   requiredModelSelections?: Record<string, string>;
+  /** Variations to sample in one run. Omitted leaves the graph as shipped. */
+  batchSize?: number;
 };
 
 /**
@@ -310,6 +322,8 @@ export type BuildMultiReferenceWorkflowOptions = {
   seed: number;
   requiredModelSelections?: Record<string, string>;
   lora?: WorkflowLoraSelection;
+  /** Variations to sample in one run. Omitted leaves the graph as shipped. */
+  batchSize?: number;
 };
 
 /**
@@ -387,7 +401,7 @@ export type MultiReferenceSettingsValidation = {
   warnings: string[];
 };
 
-export type BuildOutpaintWorkflowOptions = BuildImageToImageWorkflowOptions & {
+export type BuildOutpaintWorkflowOptions = Omit<BuildImageToImageWorkflowOptions, "batchSize"> & {
   left: number;
   top: number;
   right: number;
@@ -516,7 +530,13 @@ export type WorkflowInjectionName =
    * layerCount + 1 images: index 0 is the flattened composite, and the layers
    * run back-to-front from index 1.
    */
-  | "layerCount";
+  | "layerCount"
+  /**
+   * How many variations one run samples: the empty-latent node's `batch_size`.
+   * Only presets whose sampler reads an empty latent can batch; see
+   * `maxBatchSize` and docs/BATCH_GENERATION.md.
+   */
+  | "batchSize";
 
 export type WorkflowInjectionTargetList = WorkflowInputTarget | readonly WorkflowInputTarget[];
 
@@ -881,6 +901,17 @@ export type WorkflowPresetDefinition = {
    * outside the mask. See src/photoshop/maskGrow.ts.
    */
   maskGrowPixels?: number;
+  /**
+   * The most variations one run of this preset may ask for (D2 in
+   * docs/BATCH_GENERATION.md). Absent means the preset cannot batch: its latent
+   * comes from an encoded image, or its output is a patch, mask or layer stack
+   * where "four variations" means nothing. Present exactly when the preset has
+   * a `batchSize` injection, which a test enforces.
+   *
+   * The three largest models start at 2 because whether four 1024 px images fit
+   * in 12 GB has not been measured; the cap moves once it has.
+   */
+  maxBatchSize?: number;
 };
 
 export type ComfyPromptResponse = {
