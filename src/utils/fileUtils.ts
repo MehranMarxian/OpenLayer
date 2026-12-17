@@ -11,11 +11,24 @@ export function createLayerName(prefix: string) {
   return `${prefix}_${year}${month}${day}_${hour}${minute}`;
 }
 
+// UXP's temporary folder can vanish underneath a running Photoshop (a cleaner
+// tool, a profile reset), after which createFile fails with "no such file or
+// directory" for every tool that hands Photoshop a PNG. The plugin's own data
+// folder needs no such luck, so it is the fallback.
 export async function saveBlobToTemporaryFile(blob: Blob, fileName: string): Promise<UxpFile> {
   const uxp = require("uxp") as UxpModule;
-  const tempFolder = await uxp.storage.localFileSystem.getTemporaryFolder();
-  const file = await tempFolder.createFile(fileName, { overwrite: true });
+  const fileSystem = uxp.storage.localFileSystem;
   const arrayBuffer = await blob.arrayBuffer();
+  let file: UxpFile;
+
+  try {
+    const tempFolder = await fileSystem.getTemporaryFolder();
+    file = await tempFolder.createFile(fileName, { overwrite: true });
+  } catch (temporaryError) {
+    if (typeof fileSystem.getDataFolder !== "function") throw temporaryError;
+    const dataFolder = await fileSystem.getDataFolder();
+    file = await dataFolder.createFile(fileName, { overwrite: true });
+  }
 
   await file.write(arrayBuffer, {
     format: uxp.storage.formats.binary
