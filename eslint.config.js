@@ -154,5 +154,25 @@ export default tseslint.config(
     languageOptions: {
       globals: globals.node
     }
+  },
+
+  {
+    // The tutorial's PDF builder runs in Node but hands functions to Chromium
+    // (page.evaluate), so both sets of globals are real there. Neither file
+    // ships in the plugin.
+    files: ["tutorial/build/*.mjs"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser }
+    }
+  },
+
+  {
+    // The tutorial's companion page script: a plain browser script inlined
+    // into docs/tutorial/index.html.
+    files: ["tutorial/build/web.js"],
+    languageOptions: {
+      sourceType: "script",
+      globals: globals.browser
+    }
   }
 );

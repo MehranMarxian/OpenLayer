@@ -1,0 +1,86 @@
+/* Companion HTML only: screen layout around the same A4 pages as the PDF. */
+body.web { margin: 0; background: #1e1e1e; font-family: var(--f-body, "Source Sans 3"), system-ui, sans-serif; }
+.web .book { margin-left: 290px; padding: 28px 0 80px; }
+.web .page { margin: 0 auto 28px; zoom: var(--z, 1); box-shadow: 0 6px 28px rgba(0, 0, 0, .45); border-radius: 2px; }
+.web .page:target { outline: 3px solid #ffd95c; }
+.web a.int:hover, .web a.x:hover { background: rgba(255, 217, 92, .25); }
+
+/* sidebar */
+.side-nav { position: fixed; inset: 0 auto 0 0; width: 290px; background: #2b2b2b; color: #ddd; display: flex; flex-direction: column;
+  border-right: 1px solid #3c3c3c; z-index: 20; font-size: 13px; }
+.sn-head { padding: 18px 18px 10px; }
+.sn-head b { display: block; font-family: "Fraunces", serif; font-size: 22px; color: #fff; font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1; }
+.sn-head span { color: #9c9c9c; font-size: 12px; }
+.meter { margin: 4px 14px 10px; background: #333; border: 1px solid #444; border-radius: 8px; padding: 10px 12px; }
+.meter-row { display: flex; justify-content: space-between; align-items: center; margin: 2px 0; }
+.meter-row b { color: #ffd95c; font-size: 15px; }
+.meter-row.small { font-size: 11px; color: #8d8d8d; margin-top: 6px; }
+.meter .bar { height: 8px; background: #222; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.meter .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #d7b64b, #ffd95c); transition: width .3s; }
+#reset { background: none; border: 1px solid #555; color: #bbb; border-radius: 4px; font: inherit; font-size: 11px; padding: 1px 8px; cursor: pointer; }
+#reset:hover { border-color: #de5959; color: #f3a3a3; }
+.sn-toc { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+.sn-toc a { display: block; color: #cfcfcf; text-decoration: none; padding: 4px 10px; border-radius: 5px; line-height: 1.3; }
+.sn-toc a:hover { background: #3a3a3a; color: #fff; }
+.sn-toc a.on { background: #44401f; color: #ffd95c; }
+.sn-toc .nav-l0 { font-family: "Fraunces", serif; font-weight: 650; color: #fff; margin-top: 10px; font-size: 14px; }
+.sn-toc .nav-l1 { padding-left: 18px; }
+.sn-toc .nav-l2 { padding-left: 30px; font-size: 12px; color: #a9a9a9; }
+.sn-toc a.done::after { content: " ✓"; color: #31944f; font-weight: 700; }
+.sn-links { border-top: 1px solid #3c3c3c; padding: 10px 14px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.sn-links a { color: #8fb3e6; font-size: 12px; text-decoration: none; }
+.sn-links a:hover { text-decoration: underline; }
+.nav-toggle { display: none; position: fixed; top: 10px; left: 10px; z-index: 30; background: #2b2b2b; color: #ffd95c; border: 1px solid #555;
+  border-radius: 6px; padding: 6px 12px; font: 600 14px "Source Sans 3", sans-serif; cursor: pointer; }
+@media (max-width: 900px) {
+  .web .book { margin-left: 0; padding-top: 56px; }
+  .side-nav { transform: translateX(-100%); transition: transform .2s; box-shadow: 8px 0 24px rgba(0, 0, 0, .5); }
+  body.nav-open .side-nav { transform: none; }
+  .nav-toggle { display: block; }
+}
+
+/* real form controls in place of the PDF stand-ins */
+input.ff-check { -webkit-appearance: none; appearance: none; cursor: pointer; padding: 0; position: relative; }
+input.ff-check:checked { background: #ffd95c; border-color: #2b2b2b; }
+input.ff-check:checked::after { content: ""; position: absolute; left: 1.25mm; top: .25mm; width: 1.2mm; height: 2.4mm;
+  border: solid #2b2b2b; border-width: 0 .55mm .55mm 0; transform: rotate(45deg); }
+.dark input.ff-check:checked { border-color: #ffd95c; }
+input.ff-check:focus-visible, .ff-text:focus-visible { outline: 2px solid #4a83cb; outline-offset: 1px; }
+input.ff-text, textarea.ff-text { width: 100%; box-sizing: border-box; font: 400 9pt "Source Sans 3", sans-serif; color: var(--text);
+  padding: 0 1.6mm; resize: none; }
+textarea.ff-text { padding-top: 1mm; line-height: 1.3; }
+.cert-name input.ff-text { font: 600 22pt "Fraunces", serif; text-align: center; color: #fff; font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1; }
+.cert-line input.ff-text { color: #eee; text-align: center; font-size: 11pt; }
+.mission:has(input.ff-check:checked) { box-shadow: 1.2mm 1.2mm 0 #31944f; }
+.mission:has(input.ff-check:checked) .flag { stroke: #31944f; }
+
+/* self-check answers: a small toggle that floats, so the page layout never moves */
+.selfcheck { overflow: visible; }
+details.reveal { position: relative; height: 0; }
+details.reveal summary { position: absolute; right: 1mm; top: -6.4mm; list-style: none; cursor: pointer; font-size: 6.8pt; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: #7d600f; background: #fbf1cf; border: .25mm solid #e3c766; border-radius: 3mm; padding: .3mm 2mm; }
+details.reveal summary::-webkit-details-marker { display: none; }
+details.reveal[open] summary { background: #2b2b2b; color: #ffd95c; border-color: #2b2b2b; }
+details.reveal > span { position: absolute; right: 0; bottom: 7.6mm; z-index: 5; width: 92mm; background: #2b2b2b; color: #eee; font-size: 8.2pt;
+  line-height: 1.4; padding: 2.4mm 3mm; border-radius: 1.6mm; box-shadow: 0 2mm 5mm rgba(0, 0, 0, .3); }
+
+/* filters */
+input.filter { display: block; width: 100%; box-sizing: border-box; margin: 0 0 3mm; padding: 1.6mm 3mm; font: 400 9pt "Source Sans 3", sans-serif;
+  border: .3mm solid var(--rule); border-radius: 2mm; background: #fff; }
+.web .hide { display: none !important; }
+
+.printcert { position: absolute; z-index: 5; right: 14mm; top: 14mm; background: #ffd95c; color: #2b2b2b; border: 0; border-radius: 2mm;
+  font: 700 9pt "Source Sans 3", sans-serif; padding: 1.6mm 3.6mm; cursor: pointer; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(40px); opacity: 0; background: #2b2b2b; color: #ffd95c;
+  border: 1px solid #d7b64b; padding: 10px 18px; border-radius: 8px; font: 600 14px "Source Sans 3", sans-serif; transition: all .25s; z-index: 40; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+
+@media print {
+  body.web { background: none; }
+  .side-nav, .nav-toggle, .toast, .printcert, input.filter, details.reveal { display: none !important; }
+  .web .book { margin: 0; padding: 0; }
+  .web .page { zoom: 1; margin: 0; box-shadow: none; }
+  .web *:focus, .web *:focus-visible { outline: none !important; }
+  body.print-cert .page:not(.cert-page) { display: none; }
+}
+.sn-links a.pdf { flex-basis: 100%; color: #ffd95c; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
